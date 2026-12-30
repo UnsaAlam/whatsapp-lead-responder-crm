@@ -38,8 +38,8 @@ class Config:
     TWILIO_WHATSAPP_NUMBER = config('TWILIO_WHATSAPP_NUMBER', default='whatsapp:+14155238886')
     
     GROQ_API_KEY = config('GROQ_API_KEY', default='')
-    GROQ_MODEL = config('GROQ_MODEL', default='llama-3.3-70b-versatile')
-    GROQ_MAX_TOKENS = config('GROQ_MAX_TOKENS', default=150, cast=int)
+    GROQ_MODEL = config('GROQ_MODEL', default='openai/gpt-oss-120b')
+    GROQ_MAX_TOKENS = config('GROQ_MAX_TOKENS', default=600, cast=int)
     GROQ_TEMPERATURE = config('GROQ_TEMPERATURE', default=0.7, cast=float)
     
     SMTP_HOST = config('SMTP_HOST', default='smtp.gmail.com')
