@@ -29,9 +29,9 @@ Example responses:
     
     def __init__(self):
         self.api_key = current_app.config.get('GROQ_API_KEY')
-        self.model = current_app.config.get('GROQ_MODEL', 'llama-3.3-70b-versatile')
+        self.model = current_app.config.get('GROQ_MODEL', 'openai/gpt-oss-120b')
         self.api_url = "https://api.groq.com/openai/v1/chat/completions"
-        self.max_tokens = current_app.config.get('GROQ_MAX_TOKENS', 150)
+        self.max_tokens = current_app.config.get('GROQ_MAX_TOKENS', 600)
         self.temperature = current_app.config.get('GROQ_TEMPERATURE', 0.7)
         
         # Business info for personalized responses
@@ -78,6 +78,7 @@ Example responses:
                 "model": self.model,
                 "messages": messages,
                 "max_tokens": self.max_tokens,
+                "reasoning_effort": "low",
                 "temperature": self.temperature,
                 "top_p": 0.95
             }
