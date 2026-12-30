@@ -7,6 +7,8 @@ from pathlib import Path
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Vercel only allows writing under /tmp, and that space is cleared between instances.
+WRITE_DIR = Path('/tmp') if os.getenv('VERCEL') else BASE_DIR
 
 
 class Config:
@@ -21,12 +23,12 @@ class Config:
     if _db_url_env and not _db_url_env.startswith('sqlite:///'):
         DATABASE_URL = _db_url_env
     elif _db_url_env and _db_url_env == 'sqlite:///data/app.db':
-        db_path = BASE_DIR / 'data' / 'app.db'
+        db_path = WRITE_DIR / 'data' / 'app.db'
         DATABASE_URL = f'sqlite:///{str(db_path).replace(os.sep, "/")}'
     elif _db_url_env:
         DATABASE_URL = _db_url_env
     else:
-        db_path = BASE_DIR / 'data' / 'app.db'
+        db_path = WRITE_DIR / 'data' / 'app.db'
         DATABASE_URL = f'sqlite:///{str(db_path).replace(os.sep, "/")}'
     
     SQLALCHEMY_DATABASE_URI = DATABASE_URL
@@ -52,7 +54,7 @@ class Config:
     RATE_LIMIT_PER_HOUR = config('RATE_LIMIT_PER_HOUR', default=100, cast=int)
     
     LOG_LEVEL = config('LOG_LEVEL', default='INFO')
-    LOG_FILE = config('LOG_FILE', default='logs/app.log')
+    LOG_FILE = config('LOG_FILE', default='/tmp/logs/app.log' if os.getenv('VERCEL') else 'logs/app.log')
     
     BUSINESS_NAME = config('BUSINESS_NAME', default='Tech Support Services')
     BUSINESS_PHONE = config('BUSINESS_PHONE', default='1-800-XXX-XXXX')

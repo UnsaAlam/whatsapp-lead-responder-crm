@@ -1,9 +1,8 @@
 """Flask application factory."""
 import os
-from pathlib import Path
 from flask import Flask, request
 from app.auth import CHALLENGE, check_basic_header
-from app.config import config_dict
+from app.config import WRITE_DIR, config_dict
 from app.extensions import db, limiter
 from app.utils import setup_logger
 
@@ -19,10 +18,8 @@ def create_app(config_name=None):
         Configured Flask application
     """
     # CRITICAL: Create directories FIRST before anything else
-    # Get the project root (parent of app directory)
-    project_root = Path(__file__).parent.parent
-    os.makedirs(project_root / 'data', exist_ok=True)
-    os.makedirs(project_root / 'logs', exist_ok=True)
+    os.makedirs(WRITE_DIR / 'data', exist_ok=True)
+    os.makedirs(WRITE_DIR / 'logs', exist_ok=True)
     
     # Create Flask app
     app = Flask(__name__)
