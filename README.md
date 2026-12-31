@@ -1,6 +1,6 @@
 # WhatsApp Auto Lead Responder and CRM Logger
 
-Answers incoming WhatsApp messages through Twilio, using keyword templates or an AI reply, and records each contact and conversation.
+An AI-powered WhatsApp Auto-Responder & CRM Logger System that automates customer communication and lead management for businesses. The system integrates Twilio WhatsApp API with a Flask backend to receive incoming messages via secure webhooks, process them through a three-tier response engine (template matching, intelligent caching, and AI generation using Groq Llama 3.3 70B), and deliver instant automated replies. It automatically creates customer contact profiles, logs full conversation history, and sends real-time lead notification emails for new prospects. The platform includes rate limiting, Twilio signature validation, and environment-based credential management to ensure security and reliability. Built with Python, Flask, SQLAlchemy, and SQLite, the system demonstrates scalable backend architecture, AI integration, and CRM automation.
 
 ## Tech Stack
 
