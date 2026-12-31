@@ -2,6 +2,16 @@
 
 Answers incoming WhatsApp messages through Twilio, using keyword templates or an AI reply, and records each contact and conversation.
 
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python |
+| Backend | Flask, Flask-SQLAlchemy, Flask-Limiter |
+| AI | Groq LLM API |
+| Messaging | Twilio WhatsApp, email alerts |
+| Deployment | Vercel |
+
 ## Architecture
 
 ```mermaid
